@@ -1,0 +1,5 @@
+node_modules/
+gemini/out-*.txt
+gemini/err-*.txt
+gemini/agy-*
+gemini/lessons-raw.txt

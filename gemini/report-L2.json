@@ -1,0 +1,222 @@
+[
+  {
+    "lesson": "fork",
+    "index": 0,
+    "fen": "q3kb2/3ppppp/8/3N4/8/8/5PPP/5RK1 w - - 0 1",
+    "solution": [
+      "d5c7",
+      "e8d8",
+      "c7a8"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "fork",
+    "index": 1,
+    "fen": "5rk1/pp3ppp/2n1b3/8/2PP4/8/PP1NBPPP/3R2K1 w - - 0 1",
+    "solution": [
+      "d4d5"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "fork",
+    "index": 2,
+    "fen": "r5k1/6pp/8/8/7q/B2Q4/5PPP/6K1 w - - 0 1",
+    "solution": [
+      "d3d5",
+      "g8h8",
+      "d5a8"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "pin",
+    "index": 0,
+    "fen": "4k3/ppp2ppp/8/4q3/8/2N5/PPP2PPP/3R1K2 w - - 0 1",
+    "solution": [
+      "d1e1"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "pin",
+    "index": 1,
+    "fen": "7k/pp1b3p/5r2/8/1B6/8/PP3PPP/5RK1 w - - 0 1",
+    "solution": [
+      "b4c3"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "pin",
+    "index": 2,
+    "fen": "r3k3/ppp2ppp/b3n3/8/5P2/8/PPP3PP/R3R1K1 w - - 0 1",
+    "solution": [
+      "f4f5"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "skewer",
+    "index": 0,
+    "fen": "4k2r/3pp1pp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+    "solution": [
+      "a1a8",
+      "e8f7",
+      "a8h8"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "skewer",
+    "index": 1,
+    "fen": "7r/pp6/5k1p/5p2/8/BP6/P4PPP/6K1 w - - 0 1",
+    "solution": [
+      "a3b2"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "skewer",
+    "index": 2,
+    "fen": "8/q5k1/pp3pP1/5P1Q/8/8/7P/6K1 w - - 0 1",
+    "solution": [
+      "h5h7",
+      "g7f8",
+      "h7a7"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "discovered-attack",
+    "index": 0,
+    "fen": "1q2k3/3p1ppp/8/4N3/8/8/5PPP/4R1K1 w - - 0 1",
+    "solution": [
+      "e5c6",
+      "e8f8",
+      "c6b8"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "discovered-attack",
+    "index": 1,
+    "fen": "3q2k1/pp3ppp/n7/3B4/8/8/PP3PPP/3R2K1 w - - 0 1",
+    "solution": [
+      "d5f7"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "discovered-attack",
+    "index": 2,
+    "fen": "6rk/pp4p1/4q2N/8/8/8/PP3PP1/6KR w - - 0 1",
+    "solution": [
+      "h6f7"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "queen-king-mate",
+    "index": 0,
+    "fen": "4k3/8/4K3/8/2Q5/8/8/8 w - - 0 1",
+    "solution": [
+      "c4c8"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "queen-king-mate",
+    "index": 1,
+    "fen": "7k/Q7/5K2/8/8/8/8/8 w - - 0 1",
+    "solution": [
+      "a7g7"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "queen-king-mate",
+    "index": 2,
+    "fen": "8/8/8/k1K5/8/8/5Q2/8 w - - 0 1",
+    "solution": [
+      "f2a2"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "rook-king-mate",
+    "index": 0,
+    "fen": "4k3/8/4K3/8/8/8/8/R7 w - - 0 1",
+    "solution": [
+      "a1a8"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "rook-king-mate",
+    "index": 1,
+    "fen": "8/8/8/8/5K1k/8/8/1R6 w - - 0 1",
+    "solution": [
+      "b1h1"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "rook-king-mate",
+    "index": 2,
+    "fen": "8/8/8/7R/8/1K6/8/k7 w - - 0 1",
+    "solution": [
+      "h5h1"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "center-control",
+    "index": 0,
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+    "solution": [
+      "d7d5"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "center-control",
+    "index": 1,
+    "fen": "r2rk3/pppbbppp/3p1q2/4p3/4P3/2NPB3/PPP2PPP/R2Q1RK1 w - - 0 1",
+    "solution": [
+      "c3d5"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "center-control",
+    "index": 2,
+    "fen": "rnb1kb1r/ppp1qppp/3p1n2/8/2BPP3/2N2N2/PPP2PPP/R1BQR1K1 w kq - 0 1",
+    "solution": [
+      "e4e5"
+    ],
+    "ok": true,
+    "issues": []
+  }
+]

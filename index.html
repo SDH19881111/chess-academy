@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>체스 아카데미</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♞</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="vendor/pieces/chessground.cburnett.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">♞</span> 체스 아카데미</a>
+  <nav>
+    <a href="#play" data-nav="play">AI 대전</a>
+    <a href="#learn" data-nav="learn">배우기</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 홈 -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">두면서 배우는 체스</p>
+        <h1>한 수 한 수,<br>코치가 옆에서 알려 줘요</h1>
+        <p class="lead">AI와 대국하면 수마다 “왜 좋은지, 어떻게 하면 더 좋은지” 설명해 주고, 입문부터 고급까지 전술·전략을 퍼즐로 익힐 수 있어요.</p>
+        <div class="hero-actions">
+          <a class="btn primary big" href="#play">AI와 한 판 두기</a>
+          <a class="btn big" href="#learn">배우기 시작</a>
+        </div>
+      </div>
+      <div class="hero-board" id="hero-board"></div>
+    </div>
+    <div class="home-progress" id="home-progress"></div>
+  </section>
+
+  <!-- AI 대전 -->
+  <section id="view-play" class="view hidden">
+    <div class="setup card" id="play-setup">
+      <h2>새 대국</h2>
+      <div class="field">
+        <label>AI 수준</label>
+        <div class="levels" id="level-picker"></div>
+      </div>
+      <div class="field">
+        <label>내 색</label>
+        <div class="seg" id="color-picker">
+          <button data-v="w" class="on">백 (먼저)</button>
+          <button data-v="b">흑</button>
+          <button data-v="r">무작위</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>코치</label>
+        <div class="seg" id="coach-picker">
+          <button data-v="every" class="on">매 수마다 알려 주기</button>
+          <button data-v="mistake">실수할 때만</button>
+          <button data-v="end">끝나고 복기만</button>
+        </div>
+        <label class="check"><input type="checkbox" id="opt-threat" checked> 상대가 내 기물을 노리면 미리 알려 주기</label>
+        <label class="check"><input type="checkbox" id="opt-retry" checked> 큰 실수를 하면 다시 둘 기회 주기</label>
+        <label class="check"><input type="checkbox" id="opt-danger" checked> 옮기면 바로 잡히는 칸을 주황색으로 표시 (초보 추천)</label>
+      </div>
+      <div class="setup-actions">
+        <button class="btn primary big" id="btn-start">대국 시작</button>
+        <button class="btn hidden" id="btn-resume">이어 두기</button>
+      </div>
+    </div>
+
+    <div class="game hidden" id="play-game">
+      <div class="board-col">
+        <div class="player-tag" id="tag-top"></div>
+        <div class="board-wrap">
+          <div class="evalbar hidden" id="evalbar"><div class="evalbar-fill"></div><span class="evalbar-num"></span></div>
+          <div id="play-board"></div>
+        </div>
+        <div class="player-tag" id="tag-bottom"></div>
+      </div>
+      <aside class="side-col">
+        <div class="coach card" id="coach">
+          <div class="coach-head"><span class="coach-avatar">♘</span><b>코치</b><span class="coach-status" id="coach-status"></span></div>
+          <div class="coach-body" id="coach-body"><p>준비됐어요. 첫 수를 두어 보세요!</p></div>
+          <div class="coach-actions" id="coach-actions"></div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="btn-hint">💡 힌트</button>
+          <button class="btn" id="btn-undo">↶ 무르기</button>
+          <button class="btn" id="btn-flip">⇅ 뒤집기</button>
+          <button class="btn" id="btn-eval">평가 막대</button>
+          <button class="btn danger" id="btn-resign">기권 / 새 대국</button>
+        </div>
+        <div class="movelist card" id="movelist"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 배우기 -->
+  <section id="view-learn" class="view hidden">
+    <div id="learn-list">
+      <div class="learn-head">
+        <h2>수준별 배우기</h2>
+        <p class="muted">레슨을 읽고 퍼즐을 풀어요. 처음 실수 없이 풀면 별 3개!</p>
+      </div>
+      <div class="seg level-tabs" id="level-tabs"></div>
+      <p class="level-desc muted" id="level-desc"></p>
+      <div class="lesson-grid" id="lesson-grid"></div>
+    </div>
+    <div id="lesson-view" class="hidden">
+      <div class="lesson">
+        <div class="board-col">
+          <div class="puzzle-bar"><span id="pz-count"></span><span id="pz-turn"></span></div>
+          <div id="lesson-board"></div>
+          <div class="puzzle-feedback" id="pz-feedback"></div>
+        </div>
+        <aside class="side-col">
+          <button class="btn ghost" id="btn-back">← 레슨 목록</button>
+          <div class="card lesson-card">
+            <span class="tag" id="ls-cat"></span>
+            <h2 id="ls-title"></h2>
+            <div id="ls-body"></div>
+            <div class="keyidea" id="ls-key"></div>
+          </div>
+          <div class="card puzzle-card">
+            <h3>퍼즐</h3>
+            <p class="goal" id="pz-goal"></p>
+            <div class="controls">
+              <button class="btn" id="pz-hint">💡 힌트</button>
+              <button class="btn" id="pz-show">정답 보기</button>
+              <button class="btn" id="pz-reset">다시</button>
+              <button class="btn primary hidden" id="pz-next">다음 →</button>
+            </div>
+            <div class="pz-explain" id="pz-explain"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal hidden" id="modal"><div class="modal-box card" id="modal-box"></div></div>
+<footer class="foot">엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js</a>(GPLv3) · 규칙: chess.js · 기물 그림: Colin M.L. Burnett(CC BY-SA 3.0) · 레슨: Gemini × Claude</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

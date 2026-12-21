@@ -1,0 +1,188 @@
+[
+  {
+    "lesson": "piece-values",
+    "index": 0,
+    "fen": "6k1/p4ppp/8/1r3b2/3N4/8/PP3PPP/6K1 w - - 0 1",
+    "solution": [
+      "d4b5"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "piece-values",
+    "index": 1,
+    "fen": "6k1/pp1b1ppp/5r2/8/3B4/8/PP3PPP/R5K1 w - - 0 1",
+    "solution": [
+      "d4f6"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "piece-values",
+    "index": 2,
+    "fen": "r5k1/pp3ppp/8/2n1q3/3P4/8/PP3PPP/R2Q2K1 w - - 0 1",
+    "solution": [
+      "d4e5"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "free-pieces",
+    "index": 0,
+    "fen": "3q1rk1/pppb1ppp/8/8/5n2/8/PPPQ1PPP/5RK1 w - - 0 1",
+    "solution": [
+      "d2f4"
+    ],
+    "ok": false,
+    "issues": [
+      "정답 뒤에도 학습자 우세가 뚜렷하지 않음 (승률 11%) 최종 포지션 3q1rk1/pppb1ppp/8/8/5Q2/8/PPP2PPP/5RK1 b - - 0 1"
+    ]
+  },
+  {
+    "lesson": "free-pieces",
+    "index": 1,
+    "fen": "4r1k1/pp4pp/8/4B3/8/8/PP2KPPP/7R w - - 0 1",
+    "solution": [
+      "f2f4"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "free-pieces",
+    "index": 2,
+    "fen": "6k1/pp3ppp/8/2p1r3/3b4/5N2/PPP2PPP/R5K1 w - - 0 1",
+    "solution": [
+      "f3e5"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "check-and-checkmate",
+    "index": 0,
+    "fen": "6k1/pp3ppp/8/8/8/P6P/RP3PP1/4r1K1 w - - 0 1",
+    "solution": [
+      "g1h2"
+    ],
+    "ok": false,
+    "issues": [
+      "정답 뒤에도 학습자 우세가 뚜렷하지 않음 (승률 39%) 최종 포지션 6k1/pp3ppp/8/8/8/P6P/RP3PPK/4r3 b - - 1 1"
+    ]
+  },
+  {
+    "lesson": "check-and-checkmate",
+    "index": 1,
+    "fen": "6k1/pp3ppp/8/8/8/2B4P/PP3PP1/4r1K1 w - - 0 1",
+    "solution": [
+      "c3e1"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "check-and-checkmate",
+    "index": 2,
+    "fen": "r5k1/pp3p1p/5Q1B/8/8/8/PP3PPP/6K1 w - - 0 1",
+    "solution": [
+      "f6g7"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "mate-in-one",
+    "index": 0,
+    "fen": "6k1/3Q4/5K2/8/8/8/8/8 w - - 0 1",
+    "solution": [
+      "d7g7"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "mate-in-one",
+    "index": 1,
+    "fen": "4k3/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+    "solution": [
+      "b1b8"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "mate-in-one",
+    "index": 2,
+    "fen": "3q1rk1/pp3ppp/8/6NQ/8/8/PP3PPP/6K1 w - - 0 1",
+    "solution": [
+      "h5h7"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "back-rank-mate",
+    "index": 0,
+    "fen": "6k1/pp3ppp/8/r7/8/8/PP3PPP/3R2K1 w - - 0 1",
+    "solution": [
+      "d1d8"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "back-rank-mate",
+    "index": 1,
+    "fen": "2r3k1/pp3ppp/8/1r6/8/8/PP2RPPP/4R1K1 w - - 0 1",
+    "solution": [
+      "e2e8",
+      "c8e8",
+      "e1e8"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "back-rank-mate",
+    "index": 2,
+    "fen": "6k1/p4ppp/Q7/r7/8/8/Pq3PPP/6K1 w - - 0 1",
+    "solution": [
+      "a6c8"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "opening-principles",
+    "index": 0,
+    "fen": "rnbqkbnr/pppp1pp1/7p/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+    "solution": [
+      "f3e5"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "opening-principles",
+    "index": 1,
+    "fen": "rnb1kbnr/ppp2ppp/8/3qp3/8/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+    "solution": [
+      "b1c3"
+    ],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "lesson": "opening-principles",
+    "index": 2,
+    "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/2B1P1n1/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 3 6",
+    "solution": [
+      "e1g1"
+    ],
+    "ok": true,
+    "issues": []
+  }
+]
