@@ -14,6 +14,7 @@
   <a class="brand" href="#home"><span class="brand-mark">♞</span> 체스 아카데미</a>
   <nav>
     <a href="#play" data-nav="play">AI 대전</a>
+    <a href="#pieces" data-nav="pieces">기물 안내</a>
     <a href="#learn" data-nav="learn">배우기</a>
   </nav>
 </header>
@@ -29,6 +30,7 @@
         <div class="hero-actions">
           <a class="btn primary big" href="#play">AI와 한 판 두기</a>
           <a class="btn big" href="#learn">배우기 시작</a>
+          <a class="btn big" href="#pieces">기물 움직임 보기</a>
         </div>
       </div>
       <div class="hero-board" id="hero-board"></div>
@@ -79,19 +81,48 @@
         <div class="player-tag" id="tag-bottom"></div>
       </div>
       <aside class="side-col">
+        <div class="controls play-controls">
+          <button class="btn" id="btn-hint">💡 힌트</button>
+          <button class="btn" id="btn-undo">↶ 무르기</button>
+          <button class="btn" id="btn-flip">⇅ 뒤집기</button>
+          <button class="btn" id="btn-eval">평가 막대</button>
+        </div>
         <div class="coach card" id="coach">
           <div class="coach-head"><span class="coach-avatar">♘</span><b>코치</b><span class="coach-status" id="coach-status"></span></div>
           <div class="coach-body" id="coach-body"><p>준비됐어요. 첫 수를 두어 보세요!</p></div>
           <div class="coach-actions" id="coach-actions"></div>
         </div>
-        <div class="controls">
-          <button class="btn" id="btn-hint">💡 힌트</button>
-          <button class="btn" id="btn-undo">↶ 무르기</button>
-          <button class="btn" id="btn-flip">⇅ 뒤집기</button>
-          <button class="btn" id="btn-eval">평가 막대</button>
-          <button class="btn danger" id="btn-resign">기권 / 새 대국</button>
-        </div>
         <div class="movelist card" id="movelist"></div>
+        <button class="btn danger resign" id="btn-resign">기권 / 새 대국</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 기물 안내 -->
+  <section id="view-pieces" class="view hidden">
+    <div class="learn-head">
+      <h2>기물 안내</h2>
+      <p class="muted">기물을 고르고, 판에서 직접 움직여 보세요. 초록 표시가 갈 수 있는 칸이에요.</p>
+    </div>
+    <div class="piece-picker" id="piece-picker"></div>
+    <div class="piece-view">
+      <div class="board-col">
+        <div class="seg" id="pc-scenes"></div>
+        <div id="piece-board"></div>
+        <div class="piece-note">
+          <p id="pc-text" aria-live="polite"></p>
+          <button class="btn" id="pc-reset">처음부터</button>
+        </div>
+      </div>
+      <aside class="card piece-card">
+        <div class="piece-title">
+          <span class="cg-wrap piece-pic" id="pc-pic"></span>
+          <div><h2 id="pc-name"></h2><span class="muted" id="pc-en"></span></div>
+        </div>
+        <h3>움직이는 법</h3>
+        <ul id="pc-how"></ul>
+        <dl id="pc-facts"></dl>
+        <div class="keyidea" id="pc-tip"></div>
       </aside>
     </div>
   </section>

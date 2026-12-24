@@ -1,6 +1,7 @@
 import { Chess } from '../vendor/chess.js';
 import { Board } from './board.js';
 import { initPlay, enterPlay } from './play.js';
+import { initPieces, enterPieces } from './pieces.js';
 import { initLearn, enterLearn, loadLessons, progress } from './learn.js';
 
 const $ = (id) => document.getElementById(id);
@@ -16,6 +17,7 @@ hero.setArrows([{ from: 'f3', to: 'g5', color: 'green' }, { from: 'c4', to: 'f7'
 
 initPlay();
 initLearn();
+initPieces();
 
 async function renderHome() {
   try {
@@ -34,9 +36,10 @@ async function renderHome() {
 function route() {
   const h = location.hash.replace('#', '') || 'home';
   const [page, arg] = h.split('/');
-  for (const v of ['home', 'play', 'learn']) $('view-' + v).classList.toggle('hidden', v !== page);
+  for (const v of ['home', 'play', 'pieces', 'learn']) $('view-' + v).classList.toggle('hidden', v !== page);
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === page));
   if (page === 'play') enterPlay();
+  else if (page === 'pieces') enterPieces(arg);
   else if (page === 'learn') enterLearn(arg);
   else { $('view-home').classList.remove('hidden'); renderHome(); }
 }

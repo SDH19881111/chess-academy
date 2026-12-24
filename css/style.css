@@ -132,6 +132,10 @@ main { padding: clamp(14px, 3vw, 32px) clamp(12px, 4vw, 40px) 40px; max-width: 1
 .player-tag .thinking { font-weight: 500; color: var(--muted); font-size: 14px; }
 .side-col { display: flex; flex-direction: column; gap: 12px; }
 .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+/* 코치 설명 길이가 바뀌어도 안 밀리도록 코치 카드 위에 한 줄로 둔다 */
+.play-controls { display: grid; grid-template-columns: repeat(4, 1fr); }
+.play-controls .btn { padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+.resign { align-self: flex-end; margin-top: 8px; }
 
 .coach-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .coach-avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-2); color: #fff; font-size: 20px; }
@@ -155,6 +159,30 @@ main { padding: clamp(14px, 3vw, 32px) clamp(12px, 4vw, 40px) 40px; max-width: 1
 .movelist .mv.cur { background: #efe2cb; }
 .mv .gi { font-size: 11px; font-weight: 800; }
 .gi.best { color: var(--best); } .gi.good { color: var(--good); } .gi.inacc { color: var(--inacc); } .gi.mistake { color: var(--mistake); } .gi.blunder { color: var(--blunder); }
+
+/* 기물 안내 */
+.piece-picker { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 16px 0 24px; }
+.piece-tile { display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; padding: 10px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); }
+.piece-tile:hover { background: #f3ead9; }
+.piece-tile.on { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); background: #fbf1ea; }
+.piece-tile > span:last-child { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.cg-wrap.piece-pic { position: static; display: inline-flex; width: auto; height: auto; }
+.piece-pic piece { position: relative; display: block; width: 52px; height: 52px; background-size: cover; }
+.piece-view { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+.piece-view { word-break: keep-all; }
+.piece-view .board-col { max-width: max(380px, min(560px, calc(100vh - 400px))); }
+#pc-scenes { margin-bottom: 10px; }
+.piece-note { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 12px 2px; min-height: 100px; }
+.piece-note p { margin: 0; font-weight: 600; }
+.piece-note .btn { flex: none; }
+.piece-title { display: flex; align-items: center; gap: 12px; }
+.piece-title h2 { margin: 0; line-height: 1.2; }
+.piece-card h3 { margin: 16px 0 4px; font-size: 16px; }
+.piece-card ul { margin: 0; padding-left: 20px; }
+.piece-card li { margin: 4px 0; }
+.piece-card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 16px 0; font-size: 15px; }
+.piece-card dt { color: var(--muted); }
+.piece-card dd { margin: 0; }
 
 /* 배우기 */
 .learn-head h2 { margin: 0; }
@@ -196,7 +224,7 @@ main { padding: clamp(14px, 3vw, 32px) clamp(12px, 4vw, 40px) 40px; max-width: 1
   .captured piece { width: 16px; height: 16px; margin-right: -5px; }
   .hero { grid-template-columns: 1fr; }
   .hero-board { max-width: 360px; }
-  .game, .lesson { grid-template-columns: 1fr; }
+  .game, .lesson, .piece-view { grid-template-columns: 1fr; }
   .board-col { max-width: 560px; }
   .levels { grid-template-columns: repeat(2, 1fr); }
   .lesson { display: flex; flex-direction: column; gap: 12px; }
@@ -205,6 +233,13 @@ main { padding: clamp(14px, 3vw, 32px) clamp(12px, 4vw, 40px) 40px; max-width: 1
   .lesson-card { order: 1; }
   .lesson .board-col { order: 2; }
   .puzzle-card { order: 3; }
+}
+
+@media (max-width: 520px) {
+  .brand { font-size: 15px; gap: 6px; white-space: nowrap; }
+  nav { gap: 0; }
+  nav a { padding: 8px 8px; font-size: 14px; white-space: nowrap; }
+  .piece-picker { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* 잡은 기물 */
